@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap');
+
+/* ── DESIGN TOKENS ─────────────────────────────────────────── */
+/* If Google Fonts fails, these are the fallbacks */
+:root {
+  --font-display: 'Rajdhani', 'Arial Narrow', sans-serif;
+  --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+  --font-ui:      'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+:root {
+  --bg-void:        #080808;
+  --bg-panel:       #0f0f0f;
+  --bg-card:        #141414;
+  --bg-elevated:    #1a1a1a;
+  --bg-hover:       #202020;
+
+  --border:         #242424;
+  --border-bright:  #333333;
+
+  --f1-red:         #e8002d;
+  --f1-red-dim:     #8b0019;
+  --f1-red-glow:    rgba(232, 0, 45, 0.15);
+
+  --text-primary:   #f0f0f0;
+  --text-secondary: #888888;
+  --text-muted:     #444444;
+  --text-accent:    #e8002d;
+
+  --yellow:         #ffd700;
+  --green:          #00c853;
+  --blue:           #2979ff;
+
+  /* Chart colors — distinct, high contrast on dark */
+  --chart-1:  #e8002d;
+  --chart-2:  #2979ff;
+  --chart-3:  #ffd700;
+  --chart-4:  #00c853;
+  --chart-5:  #ff6d00;
+  --chart-6:  #aa00ff;
+  --chart-7:  #00bcd4;
+  --chart-8:  #ff4081;
+  --chart-9:  #76ff03;
+  --chart-10: #ff6e40;
+
+  --font-display: 'Rajdhani', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --font-ui:      'Barlow Condensed', sans-serif;
+
+  --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── RESET ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100vh;
+
+  /* Subtle carbon-weave texture */
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 1px,
+      rgba(255,255,255,0.012) 1px,
+      rgba(255,255,255,0.012) 2px
+    );
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── LAYOUT ────────────────────────────────────────────────── */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── TYPOGRAPHY UTILITIES ──────────────────────────────────── */
+.font-mono    { font-family: var(--font-mono); }
+.font-display { font-family: var(--font-display); }
+.font-ui      { font-family: var(--font-ui); }
+
+.text-accent   { color: var(--text-accent); }
+.text-secondary{ color: var(--text-secondary); }
+.text-muted    { color: var(--text-muted); }
+
+/* ── COMPONENT BASE CLASSES ────────────────────────────────── */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: border-color var(--transition);
+}
+
+.card:hover {
+  border-color: var(--border-bright);
+}
+
+/* Red accent bar — top of panels */
+.panel-accent::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: var(--f1-red);
+  margin-bottom: 0;
+}
+
+/* ── SELECTION ─────────────────────────────────────────────── */
+select {
+  appearance: none;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-bright);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 8px 32px 8px 12px;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+select:hover  { border-color: var(--f1-red); }
+select:focus  { outline: none; border-color: var(--f1-red); }
+select option { background: var(--bg-elevated); }
+
+/* ── LOADING / ERROR STATES ────────────────────────────────── */
+.state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  gap: 16px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border-bright);
+  border-top-color: var(--f1-red);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── ANIMATIONS ────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
